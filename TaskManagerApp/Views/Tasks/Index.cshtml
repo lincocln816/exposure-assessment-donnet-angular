@@ -1,0 +1,47 @@
+@{
+    ViewData["Title"] = "Task Manager";
+}
+
+<h2>Task Manager</h2>
+
+<button id="add-task-btn">Add Task</button>
+<button id="save-tasks-btn">Save</button>
+
+<table id="tasks-table">
+    <thead>
+        <tr>
+            <th>Done?</th>
+            <th>Title</th>
+            <th>Edit</th>
+            <th>Delete</th>
+        </tr>
+    </thead>
+    <tbody data-bind="foreach: tasks">
+        <tr>
+            <td>
+                <input type="checkbox" data-bind="checked: IsDone" />
+            </td>
+            <td data-bind="text: Title"></td>
+            <td>
+                <button data-bind="click: $parent.editTask">Edit</button>
+            </td>
+            <td>
+                <button data-bind="click: $parent.deleteTask">Delete</button>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+<div id="task-dialog" style="display:none;">
+    <form>
+        <label for="task-title">Title:</label>
+        <input id="task-title" name="title" type="text" data-bind="value: dialogTaskTitle" />
+    </form>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.3/jquery-ui.min.js"></script>
+    <script src="https://knockoutjs.com/downloads/knockout-3.5.1.js"></script>
+    <script src="/js/taskManager.js"></script>
+}
